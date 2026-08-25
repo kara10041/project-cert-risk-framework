@@ -1,47 +1,305 @@
-# CERT r4.2 Research Project State
+# CERT r4.2 Research — Project State
 
-## 마지막 업데이트
-2026-08-25
+> **마지막 업데이트:** 2026-08-25  
+> **현재 단계:** Feature Provenance 검증 준비
 
-## 현재 단계
-- CERT r4.2 feature extraction 완료
-- 01_data_audit.py 실행 완료
-- 데이터 크기: 470,611 sessions × 128 columns
-- Feature 후보: 105개
-- 현재 단계: feature provenance 검증
+## 1. 현재 상태
 
-## 지금까지 확인한 것
-- 1행 = 1 session
-- user = 1,000명
-- week = 0~72
-- insider 악성 세션 = 1,114개
-- 정상:악성 ≈ 421:1
-- insider는 학습 feature가 아니라 평가 label로 사용
+| 단계  | 상태  | 핵심 결과 |
+| --- | --- | --- |
+| 개발환경 구축 | ✅ 완료 | WSL + `cert-fe` |
+| 선행연구 repository 확보 | ✅ 완료 | upstream commit `3441da7` 확인 |
+| CERT r4.2 Feature Extraction | ✅ 완료 | 73주 데이터 처리 |
+| Extraction 재개 작업 | ✅ 완료 | `resume_extraction.py` 사용 |
+| Session 결과 생성 | ✅ 완료 | `ExtractedData` 생성 |
+| 초기 데이터 확인 | ✅ 완료 | Notebook 존재 |
+| Data Audit | ✅ 완료 | 470,611 × 128 확인 |
+| 초기 Variable Mapping | ⚠️ 초안 존재 | provenance 검증 전 작성본 |
+| Feature Provenance | 🔄 **현재 단계** | 실제 컬럼 생성식 확인 예정 |
+| 연구 변수 최종 확정 | ⏳ 대기 | provenance 이후 |
+| K-means | ⏳ 대기 | 입력 feature 확정 이후 |
+| Isolation Forest | ⏳ 대기 | 군집 구성 이후 |
+| RuleRisk / FinalRisk | ⏳ 대기 | 변수 및 가중치 확정 이후 |
+| 최종 평가 | ⏳ 대기 | PR-AUC, Recall, FPR 등 |
 
-## 현재 연구 방향
-- 선행연구의 feature extraction 결과는 그대로 사용
-- 실제 컬럼 의미와 생성식을 feature_extraction.py에서 검증
-- 이후 연구용 D/V/F/T/P 등으로 재분류
-- K-means → 군집 기준선
-- Isolation Forest → 군집 내 anomaly score
-- RuleRisk + AnomalyScore → FinalRisk
+## 2. 현재 주요 경로
 
-## 현재 확인해야 하는 것
-1. feature_extraction.py 원본 위치 및 버전 확인
-2. 128개 컬럼 source provenance 분류
-3. 핵심 feature 생성식 확인
-4. 연구 변수 매핑 확정
+| 구분  | 경로  |
+| --- | --- |
+| CERT r4.2 데이터 | `/mnt/g/CERT/r4.2` |
+| Extraction 로그 | `/mnt/g/CERT/logs` |
+| 선행연구 source | `~/cert/src/lcd-cert` |
+| 기존 초기 Notebook | `~/cert/notebooks` |
+| 본 연구 Git 저장소 | `~/cert/research` |
+| 터미널 session log | `/mnt/g/CERT/project_record/session_logs` |
+| Conda 분석환경 | `cert-fe` |
+| Jupyter 실행 venv | `~/jupyterhub-env` |
 
-## 다음 작업 시작점
-feature_extraction.py에서 다음 함수 확인:
-- file_process
-- http_process
-- email_process
-- f_stats_calc
-- f_calc_subfeatures
-- f_calc
+## 3. 지금까지의 진행 과정
 
-## 주의사항
-- n_file을 단순히 '파일 열람 수'라고 해석하면 안 됨
-- http_n_cloudf를 '다운로드 수'라고 바로 해석하면 안 됨
-- 실제 extraction 코드에서 의미를 확인한 뒤 연구 변수에 매핑할 것
+### 2026-08-02 — 환경 구축 및 Feature Extraction 시작
+
+#### 환경 구성
+
+CERT feature extraction용 conda 환경을 별도로 생성하였다.
+
+```text
+conda environment : cert-fe
+Python            : 3.8
+```
+
+선행연구 repository의 `requirements.txt`를 기준으로 필요한 패키지를 설치하였다.
+
+JupyterHub/JupyterLab은 별도의 venv인 `~/jupyterhub-env`에서 구성하였다. Jupyter 서버 환경과 Notebook kernel은 서로 다를 수 있으므로 향후 분석 환경 확인 시 `sys.executable`을 사용한다.
+
+#### 선행연구 코드 확보
+
+| 항목  | 확인값 |
+| --- | --- |
+| Repository | `lcd-dal/feature-extraction-for-CERT-insider-threat-test-datasets` |
+| Local path | `~/cert/src/lcd-cert` |
+| Branch | `main` |
+| Commit | `3441da7` |
+
+#### 실제 Feature Extraction 실행
+
+Bash history에서 다음 실행 기록이 확인되었다.
+
+```bash
+python ~/cert/src/lcd-cert/feature_extraction.py 2 \
+2>&1 | tee /mnt/g/CERT/logs/r42_feature_extraction.log
+```
+
+동일 명령의 실행 기록이 여러 차례 존재한다.
+
+초기 데이터 확인용 Notebook도 이 시기에 생성하였다.
+
+`~/cert/notebooks/01_data_check.ipynb`
+
+### Extraction 재개
+
+Feature extraction 작업이 장시간 수행되면서 이미 완료된 작업을 다시 수행하지 않기 위해 `resume_extraction.py`를 사용하였다.
+
+Bash history에서 다음 파일 이동 기록을 확인하였다.
+
+```bash
+mv /mnt/g/CERT/r4.2/resume_extraction.py \
+~/cert/src/lcd-cert/resume_extraction.py
+```
+
+`git status --short` 결과:
+
+```text
+?? resume_extraction.py
+```
+
+따라서 이 파일은 upstream repository에 포함된 원본 파일이 아니라 **로컬에서 추가된 extraction 보조 스크립트**다.
+
+실제 실행 명령:
+
+```bash
+python -u ~/cert/src/lcd-cert/resume_extraction.py 2 \
+2>&1 | tee /mnt/g/CERT/logs/r42_resume_step2.log
+```
+
+실행 결과:
+
+| 단계  | 결과  |
+| --- | --- |
+| DataByWeek | 73개 확인 |
+| Step 1 | 기존 결과 사용, 건너뜀 |
+| Step 2 — Get user list | 완료, 약 1.03분 |
+| Step 3 — Convert to numerical | 완료, 약 355.12분 |
+| Step 4 — Extract to CSV | 완료, 약 656.44분 |
+| 최종 결과 | `ExtractedData` 생성 완료 |
+
+전체 흐름은 다음과 같이 복원하였다.
+
+```text
+┌─────────────────────────┐
+│ feature_extraction.py   │
+│ 선행연구 원본            │
+└─────────────────────────┘
+            ↓
+   Step 1 결과 생성
+            ↓
+┌─────────────────────────┐
+│ resume_extraction.py    │
+│ 로컬 추가 보조 스크립트  │
+└─────────────────────────┘
+            ↓
+   Step 2 → Step 3 → Step 4
+            ↓
+┌─────────────────────────┐
+│ ExtractedData 완료      │
+└─────────────────────────┘
+```
+
+`resume_extraction.py`의 실제 실행 위치는 그대로 유지한다. 동일본은 Git repository의 `scripts/extraction_support/`에서 별도로 관리한다.
+
+### 2026-08-03 — 초기 연구 코드 작성
+
+이 시기에 다음 파일들이 생성되었다.
+
+| 파일  | 역할  | 현재 판단 |
+| --- | --- | --- |
+| `risk_score.py` | 초기 Risk Score 코드 | 초기 초안, Bash 실행 기록 없음 |
+| `01_data_audit.py` | 데이터 구조 및 기본 누수 점검 | 이후 실제 실행 완료 |
+| `02_variable_mapping.py` | 연구 변수 매핑 | 초기 버전 |
+| `02_variable_mapping.ipynb` | 변수 매핑 분석 | 초기 버전 |
+| `variable_mapping.json` | 변수 매핑 설정 | 최종 확정 전 초안 |
+
+이 단계의 variable mapping은 **feature 생성 근거를 완전히 검증하기 전에 작성한 초기안**이므로 현재 최종 입력 변수로 간주하지 않는다.
+
+### 2026-08-14 — Data Audit 완료
+
+`01_data_audit.py`를 Jupyter에서 실행하여 실제 session 데이터 구조를 확인하였다.
+
+#### Audit 결과
+
+| 항목  | 결과  |
+| --- | --- |
+| 전체 행 | 470,611 |
+| 전체 컬럼 | 128 |
+| 고유 sessionid | 470,611 |
+| 사용자 | 1,000 |
+| Week | 0–72 |
+| Feature 후보 | 105 |
+| Label | `insider` |
+| 악성 세션 | 1,114 |
+| 악성 비율 | 약 0.2367% |
+| 정상 : 악성 | 약 421 : 1 |
+| 악성 사용자 | 70  |
+
+`전체 행 수 = 고유 sessionid 수`이므로 현재 추출 데이터는 **1행 = 1세션** 구조로 확인하였다.
+
+`insider` 분포:
+
+```text
+0    469497
+1        69
+2      1013
+3        32
+```
+
+모델에서는 `insider`를 입력 feature로 사용하지 않고 평가용 ground truth로만 사용한다.
+
+Audit 결과 파일:
+
+| 파일  | 역할  |
+| --- | --- |
+| `audit_summary.txt` | 텍스트 Audit 결과 |
+| `audit_summary.csv` | 구조화된 Audit 결과 |
+
+Git 관리용 복사본은 `results/audit/`에 보관한다.
+
+### 2026-08-25 — 프로젝트 provenance 및 기록 체계 구축
+
+작업 간격이 길어질 때 연구 진행상태와 파일 사용 이력이 사라지는 문제를 방지하기 위해 별도의 기록 체계를 구축하기 시작하였다.
+
+관리 체계:
+
+```text
+┌─────────────────────────┐
+│ PROJECT_OVERVIEW.md     │
+│ 연구 목적·방법론         │
+└─────────────────────────┘
+
+┌─────────────────────────┐
+│ PROJECT_STATE.md        │
+│ 현재 위치·진행 과정      │
+└─────────────────────────┘
+
+┌─────────────────────────┐
+│ FILE_TRACKER.md         │
+│ 파일 출처·용도·실행 여부 │
+└─────────────────────────┘
+
+┌─────────────────────────┐
+│ Git History             │
+│ 코드 변경 이력           │
+└─────────────────────────┘
+
+┌─────────────────────────┐
+│ Session Log             │
+│ 실제 터미널 명령·출력    │
+└─────────────────────────┘
+```
+
+Conda 환경도 `cert-fe_environment.yml`로 저장하였다.
+
+Bash history를 분석하여 실제 extraction 실행 과정과 `resume_extraction.py`의 출처를 복원하였다.
+
+## 4. 현재까지 확정된 사항
+
+1. Feature extraction의 upstream 기준점은 commit `3441da7`이다.
+2. `feature_extraction.py`는 선행연구 원본이며 실제 extraction에 사용되었다.
+3. `resume_extraction.py`는 upstream 원본이 아닌 로컬 추가 파일이며 실제 extraction 재개에 사용되었다.
+4. 최종 extraction 결과는 470,611개의 session으로 구성된다.
+5. 실제 데이터에는 총 128개 컬럼이 존재한다.
+6. 이 중 현재 Audit 기준 feature 후보는 105개다.
+7. `insider`는 학습 입력이 아닌 평가용 label로 사용한다.
+8. CERT r4.2는 정상:악성 비율이 약 421:1인 극심한 불균형 데이터다.
+9. 초기 `variable_mapping.json`은 최종 매핑이 아니다.
+10. K-means를 실행하기 전에 feature provenance 검증이 필요하다.
+
+## 5. 현재 미확정 사항
+
+| 항목  | 확인해야 할 내용 |
+| --- | --- |
+| 128개 컬럼 의미 | 실제 source와 생성식 |
+| 105개 feature | 모델 입력 가능 여부 |
+| D/V/F/T/P | 실제 CERT feature와 최종 매핑 |
+| `risk_score.py` | 과거 초안의 정확한 목적과 사용 여부 |
+| `02_variable_mapping.py` | 실제 실행 여부 및 현재 유효성 |
+| `insider` 1/2/3 | 각 CERT 공격 scenario와의 대응 |
+| Asset 변수 | r4.2에서 직접 관측 가능한 범위 |
+| U/L/G/M 등 | 직접 feature 또는 타당한 proxy 존재 여부 |
+| 최종 가중치 | 실험 및 정책 기준에 따라 추후 결정 |
+| 군집 수 K | 실제 clustering 검증 후 결정 |
+| 위험 임계값 | 실제 score 분포 및 실험 후 결정 |
+
+## 6. 현재 단계
+
+현재 작업은 **Feature Provenance 검증**이다.
+
+목표는 128개 컬럼 전체를 무조건 모델에 넣는 것이 아니라 다음 연결관계를 확정하는 것이다.
+
+```text
+┌──────────────────────────┐
+│ 128개 실제 컬럼          │
+└──────────────────────────┘
+             ↓
+┌──────────────────────────┐
+│ 원천 CERT 데이터 확인     │
+└──────────────────────────┘
+             ↓
+┌──────────────────────────┐
+│ feature_extraction.py    │
+│ 생성 함수·집계식 확인     │
+└──────────────────────────┘
+             ↓
+┌──────────────────────────┐
+│ 실제 의미 확정           │
+│ direct / proxy / metadata│
+└──────────────────────────┘
+             ↓
+┌──────────────────────────┐
+│ 연구 변수 최종 매핑       │
+└──────────────────────────┘
+```
+
+## 7. 다음 작업
+
+다음 세션에서는 아래 순서대로 진행한다.
+
+1. `feature_extraction.py`의 주요 feature 생성 함수를 확인한다.
+2. 128개 컬럼을 source/category 수준으로 분류한다.
+3. 실제 모델 후보 feature를 우선적으로 상세 검증한다.
+4. 각 후보를 `direct / proxy / metadata / label`로 구분한다.
+5. 기존 `variable_mapping.json`과 비교한다.
+6. 잘못된 기존 해석을 수정한다.
+7. 연구용 최종 feature set을 확정한다.
+8. 이후에만 K-means 전처리 및 clustering 단계로 이동한다.
+
+**현재 다음 시작점은 `feature_extraction.py`의 실제 feature 생성 구조 확인이다.**
