@@ -302,4 +302,4 @@ Bash history를 분석하여 실제 extraction 실행 과정과 `resume_extracti
 7. 연구용 최종 feature set을 확정한다.
 8. 이후에만 K-means 전처리 및 clustering 단계로 이동한다.
 
-**현재 다음 시작점은 `feature_extraction.py`의 실제 feature 생성 구조 확인이다.**
+**-> 다음 시작점:  `feature_extraction.py`의 실제 feature 생성 구조 확인**
