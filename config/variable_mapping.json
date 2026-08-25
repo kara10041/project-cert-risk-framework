@@ -1,0 +1,34 @@
+{
+  "D_download": [
+    "n_usb",
+    "http_n_cloudf",
+    "email_mean_n_atts",
+    "email_mean_n_exdes"
+  ],
+  "V_view": [
+    "n_file",
+    "n_http"
+  ],
+  "F_freq": [
+    "n_logon"
+  ],
+  "U_unauth": [],
+  "L_logseq": [],
+  "T_time": [
+    "isafterhour",
+    "isweekend",
+    "isweekendafterhour"
+  ],
+  "P_pattern": [
+    "duration",
+    "n_days",
+    "n_allact",
+    "n_concurrent_sessions"
+  ],
+  "G_geo": [],
+  "M_machine": [],
+  "SL": [],
+  "NK": [],
+  "EX": [],
+  "PG": []
+}
