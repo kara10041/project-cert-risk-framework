@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+*.key
+
+# Raw / large data
+data/
+raw/
+ExtractedData/
+
+# Large binary artifacts
+*.parquet
+*.feather
+*.pkl
+*.joblib
+*.tar
+*.tar.gz
+
+# Temporary files
+*.tmp
+*.swp
+*~

@@ -1,0 +1,27 @@
+269:tail -n 30 /mnt/g/CERT/logs/r42_feature_extraction.log
+272:tail -n 30 /mnt/g/CERT/logs/r42_feature_extraction.log
+275:tail -n 30 /mnt/g/CERT/logs/r42_feature_extraction.log
+279:tail -n 30 /mnt/g/CERT/logs/r42_feature_extraction.log
+281:tail -n 30 /mnt/g/CERT/logs/r42_feature_extraction.log
+286:pgrep -af resume_extraction.py
+290:pgrep -af resume_extraction.py
+294:pgrep -af resume_extraction.py
+307:pgrep -af resume_extraction.py
+309:pgrep -af resume_extraction.py
+324:python3 -m venv ~/jupyterhub-env
+326:rm -rf ~/jupyterhub-env
+327:python3 -m venv ~/jupyterhub-env
+328:source ~/jupyterhub-env/bin/activate
+333:python -m pip install jupyterhub jupyterlab notebook ipykernel
+334:jupyterhub --version
+335:jupyter lab --version
+339:jupyter lab --no-browser --ip=127.0.0.1 --port=8888
+391:python ~/cert/src/lcd-cert/feature_extraction.py 2 2>&1 | tee /mnt/g/CERT/logs/r42_feature_extraction.log
+399:python ~/cert/src/lcd-cert/feature_extraction.py 2 2>&1 | tee /mnt/g/CERT/logs/r42_feature_extraction.log
+403:python ~/cert/src/lcd-cert/feature_extraction.py 2 2>&1 | tee /mnt/g/CERT/logs/r42_feature_extraction.log
+437:mv /mnt/g/CERT/r4.2/resume_extraction.py ~/cert/src/lcd-cert/resume_extraction.py
+438:ls -lh ~/cert/src/lcd-cert/feature_extraction.py
+439:ls -lh ~/cert/src/lcd-cert/resume_extraction.py
+450:python -u ~/cert/src/lcd-cert/resume_extraction.py 2 2>&1 | tee /mnt/g/CERT/logs/r42_resume_step2.log
+484:python -u ~/cert/src/lcd-cert/resume_extraction.py 2 2>&1 | tee /mnt/g/CERT/logs/r42_resume_step2.log
+486:pgrep -af resume_extraction.py || echo "전처리 프로세스 종료됨"

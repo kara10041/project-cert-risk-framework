@@ -1,0 +1,2 @@
+origin	https://github.com/lcd-dal/feature-extraction-for-CERT-insider-threat-test-datasets.git (fetch)
+origin	https://github.com/lcd-dal/feature-extraction-for-CERT-insider-threat-test-datasets.git (push)
