@@ -18,20 +18,11 @@
   Tuor et al.(2017) 동적행동+정적맥락 벡터 구성,
   CERT 표준 악성 시나리오가 U(권한오용)를 핵심 신호로 요구
 
-#### C-2. R·U source absent — 데이터셋 교체 불필요 확정
-- 확인: CERT logon 로그는 성공 logon/logoff만 기록 → **failed login 이벤트 스키마 부재**
-- 전 버전(r4.2/r5.2/r6.2) 로그 카테고리 동일 → **r6.2로 바꿔도 R 원천 없음**
-- r4.2 유지 근거: r6.2는 위협당 인스턴스 1개(희소), r4.2가 악성 밀도 유리
-- 처리:
-  - R(로그인 실패): source absent(스키마 부재). 실환경 SIEM 인증로그로 채울 변수로 정의만 유지
-  - U(비인가 접근): direct 부재 / `file_n_otherf` 등 약한 proxy 가능(왜곡 위험 명시)
-- 결론: **병렬 r6.2 전처리 불필요.** R·U 부재는 CERT의 알려진 구조적 한계로 논문에 명시
-
-#### C-3. 순서 전환 — Canonical 매핑 전에 "1차 분류" 선행
+#### C-2. 순서 전환 — Canonical 매핑 전에 "1차 분류" 선행
 - 문제의식: canonical(top-down)과 raw 128컬럼(bottom-up)을 동시에 붙들어 매핑기준 혼란
 - 해법: canonical을 배제한 순수 데이터 분류를 먼저 수행 (Kim 2019 candidate generation 순서)
 
-#### C-4. 1차 분류 5축 체계 확정 (선행연구 근거 확보)
+#### C-3. 1차 분류 5축 체계 확정 (선행연구 근거 확보)
 | 축 | 내용 | 선행연구 근거 |
 |----|------|--------------|
 | source | 로그 출처(logon/file/email/http/device...) | Glasser & Lindauer(2013), 표준 |
@@ -44,7 +35,7 @@
   — lcd-dal 코드 저자 그룹 + data granularity(세션/일/주) 명시. 축 1·2·4 동시 정당화
   (인용 전 원문 섹션·표 번호 직접 확인 필요)
 
-#### C-5. 방법론적 위치 (vs Chattopadhyay et al. 2018)
+#### C-4. 방법론적 위치 (vs Chattopadhyay et al. 2018)
 - 유사: 로그별 저수준 feature를 표로 조직화(Table II) + feature–시나리오 연결 + 시나리오 지향 지도접근
 - 차별: (1) single-day → **session** 단위 세분화
         (2) 데이터→시나리오 직결 → **데이터→canonical 개념변수→시나리오** (한 층 추가)
