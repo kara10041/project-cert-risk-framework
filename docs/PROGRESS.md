@@ -54,7 +54,7 @@ Email behavior	email activity count 및 email 특성 통계 생성 방식 확인
 HTTP behavior	HTTP category별 count 및 URL/content 관련 통계 생성 방식 확인
 User context	LDAP 조직정보 및 psychometric feature 연결 구조 확인
 
-####P-4. Primary Classification 결과와 Feature Provenance 연결
+#### P-4. Primary Classification 결과와 Feature Provenance 연결
 
 기존 128개 컬럼 Primary Classification 결과를 기반으로, 각 feature의 생성 근거를 추가하는 방향으로 수정하였다.
 
@@ -78,7 +78,8 @@ Canonical Variable Mapping
 Feature 이름만으로 행동 의미를 부여하는 방식을 제거하였다.
 실제 생성식 확인 후 연구 변수(D/V/R/U/L 등)에 매핑하는 방향으로 변경하였다.
 
-####P-5. 미확정 Feature 식별
+
+#### P-5. 미확정 Feature 식별
 
 현재 feature_extraction.py 기준으로 생성 위치가 확인되지 않은 feature를 별도 분리하였다.
 
