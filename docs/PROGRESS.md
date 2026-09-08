@@ -27,7 +27,8 @@ Session Feature Vector
 
 따라서 현재 연구 대상 feature는 원본 로그 변수가 아니라, 원본 로그를 session 단위로 집계하고 변환한 행동 표현 변수임을 확정하였다.
 이는 Tuor et al.(2017)의 structured cybersecurity data stream 기반 feature engineering 방식과 동일하게 raw activity → aggregation → feature vector 생성 구조를 따른다.
-P-2. Feature Provenance 검증 진행
+
+#### P-2. Feature Provenance 검증 진행
 
 기존 variable mapping은 컬럼명 기반 의미 추정으로 작성되었으므로 최종 입력 변수로 사용하지 않고, 실제 생성 코드 기반 provenance 검증을 수행하였다.
 
@@ -38,7 +39,8 @@ Raw source	어떤 CERT 로그에서 유래하는지 확인
 Aggregation type	count / mean / ratio / flag / identifier 구분
 Generation logic	실제 계산식 확인
 Feature role	behavior / context / metadata / label 구분
-P-3. 주요 Feature 생성식 확인 완료
+
+#### P-3. 주요 Feature 생성식 확인 완료
 
 feature_extraction.py 분석 결과 다음 feature 그룹의 생성 구조를 확인하였다.
 
@@ -51,7 +53,8 @@ File behavior	file type별 count 및 file 특성 통계 생성 방식 확인
 Email behavior	email activity count 및 email 특성 통계 생성 방식 확인
 HTTP behavior	HTTP category별 count 및 URL/content 관련 통계 생성 방식 확인
 User context	LDAP 조직정보 및 psychometric feature 연결 구조 확인
-P-4. Primary Classification 결과와 Feature Provenance 연결
+
+####P-4. Primary Classification 결과와 Feature Provenance 연결
 
 기존 128개 컬럼 Primary Classification 결과를 기반으로, 각 feature의 생성 근거를 추가하는 방향으로 수정하였다.
 
@@ -74,7 +77,8 @@ Primary Classification 확정
 Canonical Variable Mapping
 Feature 이름만으로 행동 의미를 부여하는 방식을 제거하였다.
 실제 생성식 확인 후 연구 변수(D/V/R/U/L 등)에 매핑하는 방향으로 변경하였다.
-P-5. 미확정 Feature 식별
+
+####P-5. 미확정 Feature 식별
 
 현재 feature_extraction.py 기준으로 생성 위치가 확인되지 않은 feature를 별도 분리하였다.
 
