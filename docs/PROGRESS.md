@@ -5,7 +5,88 @@
 
 ## LATEST
 
-### 세션 기록 (2026-08-27) — Canonical 확정 · 1차 분류 체계 수립
+
+### 세션 기록 (2026-09-01) — Feature Provenance 검증 진행 · Session Feature 생성 구조 확인
+
+#### P-1. 128개 Session Feature 생성 구조 확인 완료
+
+- 기존 `sessionr4.2.csv`의 128개 컬럼은 CERT raw log에 원래 존재하는 변수가 아니라, 선행연구의 `feature_extraction.py`를 통해 생성된 session-level feature vector임을 확인하였다.
+- 분석 흐름은 다음과 같이 정리된다.
+
+```text
+CERT Raw Log
+(logon/file/http/email/device/LDAP/psychometric)
+        ↓
+전처리 및 session 구성
+        ↓
+feature_extraction.py
+        ↓
+Session Feature Vector
+(128 columns)
+따라서 현재 연구 대상 feature는 원본 로그 변수가 아니라, 원본 로그를 session 단위로 집계하고 변환한 행동 표현 변수임을 확정하였다.
+이는 Tuor et al.(2017)의 structured cybersecurity data stream 기반 feature engineering 방식과 동일하게 raw activity → aggregation → feature vector 생성 구조를 따른다.
+P-2. Feature Provenance 검증 진행
+
+기존 variable mapping은 컬럼명 기반 의미 추정으로 작성되었으므로 최종 입력 변수로 사용하지 않고, 실제 생성 코드 기반 provenance 검증을 수행하였다.
+
+검증 기준:
+
+항목	확인 내용
+Raw source	어떤 CERT 로그에서 유래하는지 확인
+Aggregation type	count / mean / ratio / flag / identifier 구분
+Generation logic	실제 계산식 확인
+Feature role	behavior / context / metadata / label 구분
+P-3. 주요 Feature 생성식 확인 완료
+
+feature_extraction.py 분석 결과 다음 feature 그룹의 생성 구조를 확인하였다.
+
+Feature 그룹	확인 내용
+Session structure	start_with, end_with, concurrent session 관련 생성 방식 확인
+Session time	duration, ses_start, ses_end, n_days 계산식 확인
+Temporal behavior	업무시간/비업무시간/주말 activity 비율 계산 방식 확인
+Activity count	n_allact, n_logon, n_file, n_email, n_http 생성 방식 확인
+File behavior	file type별 count 및 file 특성 통계 생성 방식 확인
+Email behavior	email activity count 및 email 특성 통계 생성 방식 확인
+HTTP behavior	HTTP category별 count 및 URL/content 관련 통계 생성 방식 확인
+User context	LDAP 조직정보 및 psychometric feature 연결 구조 확인
+P-4. Primary Classification 결과와 Feature Provenance 연결
+
+기존 128개 컬럼 Primary Classification 결과를 기반으로, 각 feature의 생성 근거를 추가하는 방향으로 수정하였다.
+
+기존:
+
+Feature Column
+        ↓
+Canonical Variable Mapping
+
+수정:
+
+Feature Column
+        ↓
+Feature Provenance 검증
+        ↓
+Source / Aggregation / Generation 확인
+        ↓
+Primary Classification 확정
+        ↓
+Canonical Variable Mapping
+Feature 이름만으로 행동 의미를 부여하는 방식을 제거하였다.
+실제 생성식 확인 후 연구 변수(D/V/R/U/L 등)에 매핑하는 방향으로 변경하였다.
+P-5. 미확정 Feature 식별
+
+현재 feature_extraction.py 기준으로 생성 위치가 확인되지 않은 feature를 별도 분리하였다.
+
+Feature	상태	추가 확인
+n_usb	미확정	USB 관련 preprocessing 또는 feature 생성 코드 확인 필요
+usb_mean_usb_dur	미확정	USB duration 계산식 확인 필요
+pc	부분 확인	PC encoding 및 의미 확인 필요
+ITAdmin	부분 확인	생성 조건 확인 필요
+time category	부분 확인	timestamp → time category 변환 위치 확인 필요
+
+판정:
+
+위 feature는 현재 확인한 feature_extraction.py 단일 파일에서는 직접 생성 코드가 확인되지 않았다.
+프로젝트 전체 preprocessing 코드 기준으로 추가 provenance 확인 예정이다.
 
 #### C-1. Canonical 변수집합 방향 확정 (Behavior = D,V,R,U,L)
 - 불일치 실체: 본문 3.2 Behavior `{F,D,V,P,L}` vs 시나리오 표 `{D,V,R,U,L}`
