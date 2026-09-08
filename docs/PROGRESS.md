@@ -95,6 +95,10 @@ time category	부분 확인	timestamp → time category 변환 위치 확인 필
 위 feature는 현재 확인한 feature_extraction.py 단일 파일에서는 직접 생성 코드가 확인되지 않았다.
 프로젝트 전체 preprocessing 코드 기준으로 추가 provenance 확인 예정이다.
 
+---
+
+### 세션 기록 (2026-08-27) — Canonical 확정 · 1차 분류 체계 수립
+
 #### C-1. Canonical 변수집합 방향 확정 (Behavior = D,V,R,U,L)
 - 불일치 실체: 본문 3.2 Behavior `{F,D,V,P,L}` vs 시나리오 표 `{D,V,R,U,L}`
   - 공통: D,V,L / 본문에만: F,P / 시나리오에만: R,U
