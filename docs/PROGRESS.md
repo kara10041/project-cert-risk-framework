@@ -23,6 +23,8 @@ feature_extraction.py
         ↓
 Session Feature Vector
 (128 columns)
+```
+
 따라서 현재 연구 대상 feature는 원본 로그 변수가 아니라, 원본 로그를 session 단위로 집계하고 변환한 행동 표현 변수임을 확정하였다.
 이는 Tuor et al.(2017)의 structured cybersecurity data stream 기반 feature engineering 방식과 동일하게 raw activity → aggregation → feature vector 생성 구조를 따른다.
 P-2. Feature Provenance 검증 진행
