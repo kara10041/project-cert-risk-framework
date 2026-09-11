@@ -8,23 +8,13 @@ K-means 기반 기준선과 Isolation Forest 이상탐지를 적용하는
 
 Raw CERT data is not included in this repository.
 
-Local data path:
-
-`/mnt/g/CERT/r4.2`
+Local data path: `/mnt/g/CERT/r4.2`
 
 ## Upstream Feature Extraction
 
-Repository:
+Repository: `lcd-dal/feature-extraction-for-CERT-insider-threat-test-datasets`
 
-`lcd-dal/feature-extraction-for-CERT-insider-threat-test-datasets`
-
-Commit used:
-
-`3441da7`
-
-Local source path:
-
-`~/cert/src/lcd-cert`
+Local source path: `~/cert/src/lcd-cert`
 
 ## Project Tracking
 
