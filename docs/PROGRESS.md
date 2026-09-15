@@ -5,15 +5,15 @@
 
 ## LATEST
 
-### variable_mapping_v2 확정 및 disk 인코딩 확인 (2026-09-15) — 128개 세션 컬럼 canonical 매핑, feature matrix 설계, Asset 합성 방향 결정
+### Feature 매핑 기준 정리 및 데이터 구조 검증 (2026-09-15) — 128개 세션 컬럼 canonical 매핑, feature matrix 설계, Asset 합성 방향 결정
 
-#### D-1. 컬럼 매핑 (*변수 알파벳은 반드시 업데이트 필요*)
+#### D-1. 컬럼 매핑 
 
 - feature_columns_v42_session.csv(128컬럼) + feature_audit_stage1_v42_session.csv(1차 감사) 기반 variable_mapping_v2.xlsx 작성 완료 (mapping / canonical_summary / needs_decision 3개 시트)
 - feature_extraction.py 352~353행 확인 → disk 인코딩 확정: disk=1('C:' 로컬)→V_i, disk=2('R:' 이동식매체)→D_i 강한 후보로 격상, disk=0(잔여)→분류 보류
 - U_i(비인가 접근 시도), G_i(네트워크 위험) 대체 후보 신규 발견: file_n_exef/http_n_hackf(U_i 후보), email 외부수신자 계열(재검토 필요 — G_i 아닌 D_i 후보로 재분류 제안)
 
-#### D-2. Feature Matrix 설계 (*변수 알파벳은 반드시 업데이트 필요*)
+#### D-2. Feature Matrix 설계 
 
 - X_i^BC(K-means 입력 벡터) 1차 설계안 확정: Behavior{D,V,U,L} + Context{T,M}, R_i는 source_absent 유지, G_i는 잠정 제외
 - 카운트형 변수는 log1p + StandardScaler, 비율형(T_i)은 원값 유지, ses_start/ses_end는 24시간 순환 특성 반영해 sin/cos 인코딩 채택
