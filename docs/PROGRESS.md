@@ -3,6 +3,7 @@
 > **마지막 업데이트:** 2026-09-15  
 > **현재 단계:** variable_mapping_v2 확정 및 K-means 투입용 feature matrix 설계 시점 기준
 
+
 ## LATEST
 
 ### Feature 매핑 기준 정리 및 데이터 구조 검증 (2026-09-15) — 128개 세션 컬럼 canonical 매핑, feature matrix 설계, Asset 합성 방향 결정
